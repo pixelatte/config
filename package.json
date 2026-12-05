@@ -1,0 +1,41 @@
+{
+	"name": "pixelatte-config",
+	"private": true,
+	"description": "Shared configs for Pixelatte projects.",
+	"license": "MIT",
+	"author": "Pixelatte LTD",
+	"type": "module",
+	"workspaces": [
+		"packages/*"
+	],
+	"engines": {
+		"node": "^22.22.2 || >=24.15.0"
+	},
+	"scripts": {
+		"prepare": "husky && npm run build -w packages/commitlint-config",
+		"build": "npm run build --workspaces",
+		"typecheck": "tsc -p tsconfig.json",
+		"prelint:js": "npm run build",
+		"lint:js": "eslint .",
+		"lint:js:fix": "eslint . --fix",
+		"format": "prettier . --check",
+		"format:fix": "prettier . --write",
+		"pretest": "npm run build",
+		"test": "node --test tests/smoke.test.ts"
+	},
+	"prettier": "@pxlatte/prettier-config",
+	"devDependencies": {
+		"@commitlint/cli": "^21.2.3",
+		"@types/node": "^22.20.5",
+		"eslint": "^9.39.5",
+		"globals": "^17.13.0",
+		"husky": "^9.1.7",
+		"prettier": "^3.9.9",
+		"typescript": "~6.0.3"
+	},
+	"commitlint": {
+		"extends": [
+			"@pxlatte/commitlint-config"
+		]
+	}
+}
