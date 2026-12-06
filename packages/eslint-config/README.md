@@ -48,6 +48,7 @@ This config replaces the `eslint.config.js` that Expo generates:
 // eslint.config.mjs
 // @ts-check
 
+// External dependencies
 import base from '@pxlatte/eslint-config';
 import expo from '@pxlatte/eslint-config/expo';
 import typescript from '@pxlatte/eslint-config/typescript';
@@ -71,6 +72,7 @@ Node projects use the base and `typescript` layers. The base layer sets no envir
 // eslint.config.mjs
 // @ts-check
 
+// External dependencies
 import base from '@pxlatte/eslint-config';
 import typescript from '@pxlatte/eslint-config/typescript';
 import { defineConfig } from 'eslint/config';
