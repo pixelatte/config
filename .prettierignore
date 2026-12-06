@@ -1,3 +1,3 @@
-# The invalid fixture is unformatted on purpose; the smoke tests check fixture formatting.
+# The invalid fixtures are unformatted on purpose; the smoke tests check fixture formatting.
 tests/fixtures/
 CHANGELOG.md
