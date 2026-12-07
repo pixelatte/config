@@ -23,3 +23,5 @@ Open an issue with:
 - the change,
 - the motivating example from a real project,
 - the package it belongs to.
+
+Releasing is covered in [RELEASING.md](RELEASING.md).
