@@ -12,7 +12,7 @@ npx changeset
 
 It asks which packages changed, the bump for each, and a summary. The bump comes from the versioning table in the package's README. The summary becomes the changelog entry, so it is written for someone upgrading. Changes that release nothing, such as tests or CI, need no changeset.
 
-Dependabot does not add changesets. A pull request that moves a package's dependency to a new major version needs one added to its branch before merging. Other updates need none: they only change the lockfile, or raise a minimum version within the same major version, and go out with the next release.
+Dependabot does not add changesets. A pull request that changes a package's `package.json` needs one added to its branch before merging: a patch when it raises a minimum version, and the bump from the versioning table when it moves to a new major version. One that only changes the lockfile needs none.
 
 ## Releasing
 
