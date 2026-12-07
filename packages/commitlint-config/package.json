@@ -1,6 +1,6 @@
 {
 	"name": "@pxlatte/commitlint-config",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Shared commitlint config: Conventional Commits.",
 	"license": "MIT",
 	"author": "Pixelatte LTD",
