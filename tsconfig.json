@@ -1,0 +1,9 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"allowJs": true
+	},
+	// The `.mjs` configs opt in to checking with `// @ts-check`, as projects using the configs would.
+	"include": ["tests/*.ts", "eslint.config.ts", "tests/fixtures/*/*.config.mjs"]
+}

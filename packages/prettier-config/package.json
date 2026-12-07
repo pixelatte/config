@@ -1,0 +1,36 @@
+{
+	"name": "@pxlatte/prettier-config",
+	"version": "1.0.0",
+	"description": "Shared Prettier config.",
+	"license": "MIT",
+	"author": "Pixelatte LTD",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pixelatte/config.git",
+		"directory": "packages/prettier-config"
+	},
+	"homepage": "https://github.com/pixelatte/config/tree/main/packages/prettier-config#readme",
+	"bugs": "https://github.com/pixelatte/config/issues",
+	"keywords": [
+		"prettier",
+		"prettier-config"
+	],
+	"type": "module",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"files": [
+		"dist",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"build": "tsc",
+		"prepack": "npm run build"
+	},
+	"peerDependencies": {
+		"prettier": "^3.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
