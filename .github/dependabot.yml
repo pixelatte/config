@@ -37,6 +37,11 @@ updates:
       # The types follow the oldest Node version the packages support.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # The ESLint package lists the resolver only so npm installs it where
+      # eslint-plugin-import can find it. It stays on the major version that
+      # eslint-config-expo depends on.
+      - dependency-name: eslint-import-resolver-typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
