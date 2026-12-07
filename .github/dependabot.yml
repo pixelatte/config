@@ -1,0 +1,53 @@
+# Weekly version updates for npm dependencies and pinned GitHub Actions.
+# Security updates are separate: Dependabot opens them as soon as an advisory
+# is published, without the cooldown.
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    # The root manifest covers every workspace package, through the lockfile.
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # A new version waits 7 days, so a compromised release is more likely to
+    # be caught and pulled before it reaches a pull request.
+    cooldown:
+      default-days: 7
+    # A version the current range already allows only changes the lockfile,
+    # so the published packages are unaffected and need no release.
+    versioning-strategy: increase-if-necessary
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # eslint-plugin-react, used by the Expo layer, does not support ESLint 10.
+      - dependency-name: eslint
+        versions: ['>=10']
+      - dependency-name: '@eslint/js'
+        versions: ['>=10']
+      # typescript-eslint supports TypeScript up to 6.0. Raise this together
+      # with the `typescript` peer range in packages/eslint-config.
+      - dependency-name: typescript
+        versions: ['>=6.1']
+      # The types follow the oldest Node version the packages support.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

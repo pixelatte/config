@@ -12,6 +12,8 @@ npx changeset
 
 It asks which packages changed, the bump for each, and a summary. The bump comes from the versioning table in the package's README. The summary becomes the changelog entry, so it is written for someone upgrading. Changes that release nothing, such as tests or CI, need no changeset.
 
+Dependabot does not add changesets. Most of its pull requests only change the lockfile and need none. One that changes a package's `package.json`, usually a new major version of a dependency, needs a changeset added to its branch before merging.
+
 ## Releasing
 
 When a pull request with a changeset is merged, the release workflow opens a "_chore(release): version packages_" pull request, or updates the open one. It bumps the versions, writes the changelog entries, and removes the changesets. Merging it starts the publish job, which waits for approval in the `npm` environment. Once approved, it publishes the new versions to npm, pushes a tag for each (`@pxlatte/eslint-config@1.1.0`), and creates a GitHub release.
