@@ -20,3 +20,12 @@ const limit = '10';
 export async function load( timeout ) {
 	return timeout;
 }
+
+/**
+ * Documents no return value.
+ *
+ * @param {string} name The name.
+ */
+export function greet( name ) {
+	return name;
+}
