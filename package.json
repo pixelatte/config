@@ -21,10 +21,12 @@
 		"format": "prettier . --check",
 		"format:fix": "prettier . --write",
 		"pretest": "npm run build",
-		"test": "node --test tests/smoke.test.ts"
+		"test": "node --test tests/smoke.test.ts",
+		"release:version": "changeset version && npm install --package-lock-only --ignore-scripts"
 	},
 	"prettier": "@pxlatte/prettier-config",
 	"devDependencies": {
+		"@changesets/cli": "^3.1.0",
 		"@commitlint/cli": "^21.2.3",
 		"@types/node": "^22.20.5",
 		"eslint": "^9.39.5",
