@@ -39,9 +39,9 @@
 		"eslint-config-expo": "^58.0.4",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-import-resolver-typescript": "^3.10.1",
-		"eslint-plugin-jsdoc": "^65.8.2",
+		"eslint-plugin-jsdoc": "^65.9.0",
 		"eslint-plugin-perfectionist": "^5.14.0",
-		"typescript-eslint": "^8.75.0"
+		"typescript-eslint": "^8.76.0"
 	},
 	"peerDependencies": {
 		"eslint": "^9.22.0",
